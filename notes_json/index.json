@@ -1,0 +1,1266 @@
+{
+  "generated": "2025-08-12T17:05:32.269Z",
+  "totalNotes": 189,
+  "octaveRange": "0-8",
+  "includesEnharmonics": true,
+  "notes": {
+    "octaves" : {
+      "0" : {
+
+        "C0": {
+          "file": "C0.json",
+          "name": "C0",
+          "frequency": 16.351598,
+          "midi": 12
+        },
+        "C#0": {
+          "file": "C#0.json",
+          "name": "C#0",
+          "frequency": 17.323914,
+          "midi": 13
+        },
+        "Db0": {
+          "file": "Db0.json",
+          "name": "Db0",
+          "frequency": 17.323914,
+          "midi": 13
+        },
+        "D0": {
+          "file": "D0.json",
+          "name": "D0",
+          "frequency": 18.354048,
+          "midi": 14
+        },
+        "D#0": {
+          "file": "D#0.json",
+          "name": "D#0",
+          "frequency": 19.445436,
+          "midi": 15
+        },
+        "Eb0": {
+          "file": "Eb0.json",
+          "name": "Eb0",
+          "frequency": 19.445436,
+          "midi": 15
+        },
+        "E0": {
+          "file": "E0.json",
+          "name": "E0",
+          "frequency": 20.601722,
+          "midi": 16
+        },
+        "Fb0": {
+          "file": "Fb0.json",
+          "name": "Fb0",
+          "frequency": 20.601722,
+          "midi": 16
+        },
+        "E#0": {
+          "file": "E#0.json",
+          "name": "E#0",
+          "frequency": 21.826764,
+          "midi": 17
+        },
+        "F0": {
+          "file": "F0.json",
+          "name": "F0",
+          "frequency": 21.826764,
+          "midi": 17
+        },
+        "F#0": {
+          "file": "F#0.json",
+          "name": "F#0",
+          "frequency": 23.124651,
+          "midi": 18
+        },
+        "Gb0": {
+          "file": "Gb0.json",
+          "name": "Gb0",
+          "frequency": 23.124651,
+          "midi": 18
+        },
+        "G0": {
+          "file": "G0.json",
+          "name": "G0",
+          "frequency": 24.499715,
+          "midi": 19
+        },
+        "G#0": {
+          "file": "G#0.json",
+          "name": "G#0",
+          "frequency": 25.956544,
+          "midi": 20
+        },
+        "Ab0": {
+          "file": "Ab0.json",
+          "name": "Ab0",
+          "frequency": 25.956544,
+          "midi": 20
+        },
+        "A0": {
+          "file": "A0.json",
+          "name": "A0",
+          "frequency": 27.5,
+          "midi": 21
+        },
+        "A#0": {
+          "file": "A#0.json",
+          "name": "A#0",
+          "frequency": 29.135235,
+          "midi": 22
+        },
+        "Bb0": {
+          "file": "Bb0.json",
+          "name": "Bb0",
+          "frequency": 29.135235,
+          "midi": 22
+        },
+        "B0": {
+          "file": "B0.json",
+          "name": "B0",
+          "frequency": 30.867706,
+          "midi": 23
+        },
+        "Cb0": {
+          "file": "Cb0.json",
+          "name": "Cb0",
+          "frequency": 15.433853,
+          "midi": 11
+        },
+        "B#0": {
+          "file": "B#0.json",
+          "name": "B#0",
+          "frequency": 32.703196,
+          "midi": 24
+        }
+      },
+      "1" : {
+        "C1": {
+          "file": "C1.json",
+          "name": "C1",
+          "frequency": 32.703196,
+      "midi": 24
+    },
+    "C#1": {
+      "file": "C#1.json",
+      "name": "C#1",
+      "frequency": 34.647829,
+      "midi": 25
+    },
+    "Db1": {
+      "file": "Db1.json",
+      "name": "Db1",
+      "frequency": 34.647829,
+      "midi": 25
+    },
+    "D1": {
+      "file": "D1.json",
+      "name": "D1",
+      "frequency": 36.708096,
+      "midi": 26
+    },
+    "D#1": {
+      "file": "D#1.json",
+      "name": "D#1",
+      "frequency": 38.890873,
+      "midi": 27
+    },
+    "Eb1": {
+      "file": "Eb1.json",
+      "name": "Eb1",
+      "frequency": 38.890873,
+      "midi": 27
+    },
+    "E1": {
+      "file": "E1.json",
+      "name": "E1",
+      "frequency": 41.203445,
+      "midi": 28
+    },
+    "Fb1": {
+      "file": "Fb1.json",
+      "name": "Fb1",
+      "frequency": 41.203445,
+      "midi": 28
+    },
+    "E#1": {
+      "file": "E#1.json",
+      "name": "E#1",
+      "frequency": 43.653529,
+      "midi": 29
+    },
+    "F1": {
+      "file": "F1.json",
+      "name": "F1",
+      "frequency": 43.653529,
+      "midi": 29
+    },
+    "F#1": {
+      "file": "F#1.json",
+      "name": "F#1",
+      "frequency": 46.249303,
+      "midi": 30
+    },
+    "Gb1": {
+      "file": "Gb1.json",
+      "name": "Gb1",
+      "frequency": 46.249303,
+      "midi": 30
+    },
+    "G1": {
+      "file": "G1.json",
+      "name": "G1",
+      "frequency": 48.999429,
+      "midi": 31
+    },
+    "G#1": {
+      "file": "G#1.json",
+      "name": "G#1",
+      "frequency": 51.913087,
+      "midi": 32
+    },
+    "Ab1": {
+      "file": "Ab1.json",
+      "name": "Ab1",
+      "frequency": 51.913087,
+      "midi": 32
+    },
+    "A1": {
+      "file": "A1.json",
+      "name": "A1",
+      "frequency": 55,
+      "midi": 33
+    },
+    "A#1": {
+      "file": "A#1.json",
+      "name": "A#1",
+      "frequency": 58.27047,
+      "midi": 34
+    },
+    "Bb1": {
+      "file": "Bb1.json",
+      "name": "Bb1",
+      "frequency": 58.27047,
+      "midi": 34
+    },
+    "B1": {
+      "file": "B1.json",
+      "name": "B1",
+      "frequency": 61.735413,
+      "midi": 35
+    },
+    "Cb1": {
+      "file": "Cb1.json",
+      "name": "Cb1",
+      "frequency": 30.867706,
+      "midi": 23
+    },
+    "B#1": {
+      "file": "B#1.json",
+      "name": "B#1",
+      "frequency": 65.406391,
+      "midi": 36
+    }
+  },
+
+  "2": {
+    "C2": {
+      "file": "C2.json",
+      "name": "C2",
+      "frequency": 65.406391,
+      "midi": 36
+    },
+    "C#2": {
+      "file": "C#2.json",
+      "name": "C#2",
+      "frequency": 69.295658,
+      "midi": 37
+    },
+    "Db2": {
+      "file": "Db2.json",
+      "name": "Db2",
+      "frequency": 69.295658,
+      "midi": 37
+    },
+    "D2": {
+      "file": "D2.json",
+      "name": "D2",
+      "frequency": 73.416192,
+      "midi": 38
+    },
+    "D#2": {
+      "file": "D#2.json",
+      "name": "D#2",
+      "frequency": 77.781746,
+      "midi": 39
+    },
+    "Eb2": {
+      "file": "Eb2.json",
+      "name": "Eb2",
+      "frequency": 77.781746,
+      "midi": 39
+    },
+    "E2": {
+      "file": "E2.json",
+      "name": "E2",
+      "frequency": 82.406889,
+      "midi": 40
+    },
+    "Fb2": {
+      "file": "Fb2.json",
+      "name": "Fb2",
+      "frequency": 82.406889,
+      "midi": 40
+    },
+    "E#2": {
+      "file": "E#2.json",
+      "name": "E#2",
+      "frequency": 87.307058,
+      "midi": 41
+    },
+    "F2": {
+      "file": "F2.json",
+      "name": "F2",
+      "frequency": 87.307058,
+      "midi": 41
+    },
+    "F#2": {
+      "file": "F#2.json",
+      "name": "F#2",
+      "frequency": 92.498606,
+      "midi": 42
+    },
+    "Gb2": {
+      "file": "Gb2.json",
+      "name": "Gb2",
+      "frequency": 92.498606,
+      "midi": 42
+    },
+    "G2": {
+      "file": "G2.json",
+      "name": "G2",
+      "frequency": 97.998859,
+      "midi": 43
+    },
+    "G#2": {
+      "file": "G#2.json",
+      "name": "G#2",
+      "frequency": 103.826174,
+      "midi": 44
+    },
+    "Ab2": {
+      "file": "Ab2.json",
+      "name": "Ab2",
+      "frequency": 103.826174,
+      "midi": 44
+    },
+    "A2": {
+      "file": "A2.json",
+      "name": "A2",
+      "frequency": 110,
+      "midi": 45
+    },
+    "A#2": {
+      "file": "A#2.json",
+      "name": "A#2",
+      "frequency": 116.54094,
+      "midi": 46
+    },
+    "Bb2": {
+      "file": "Bb2.json",
+      "name": "Bb2",
+      "frequency": 116.54094,
+      "midi": 46
+    },
+    "B2": {
+      "file": "B2.json",
+      "name": "B2",
+      "frequency": 123.470825,
+      "midi": 47
+    },
+    "Cb2": {
+      "file": "Cb2.json",
+      "name": "Cb2",
+      "frequency": 61.735413,
+      "midi": 35
+    },
+    "B#2": {
+      "file": "B#2.json",
+      "name": "B#2",
+      "frequency": 130.812783,
+      "midi": 48
+    }
+  },
+  "3" : {
+    "C3": {
+      "file": "C3.json",
+      "name": "C3",
+      "frequency": 130.812783,
+        "midi": 48
+    },
+    "C#3": {
+      "file": "C#3.json",
+      "name": "C#3",
+      "frequency": 138.591315,
+      "midi": 49
+    },
+    "Db3": {
+      "file": "Db3.json",
+      "name": "Db3",
+      "frequency": 138.591315,
+      "midi": 49
+    },
+    "D3": {
+      "file": "D3.json",
+      "name": "D3",
+      "frequency": 146.832384,
+      "midi": 50
+    },
+    "D#3": {
+      "file": "D#3.json",
+      "name": "D#3",
+      "frequency": 155.563492,
+      "midi": 51
+    },
+    "Eb3": {
+      "file": "Eb3.json",
+      "name": "Eb3",
+      "frequency": 155.563492,
+      "midi": 51
+    },
+    "E3": {
+      "file": "E3.json",
+      "name": "E3",
+      "frequency": 164.813778,
+      "midi": 52
+    },
+    "Fb3": {
+      "file": "Fb3.json",
+      "name": "Fb3",
+      "frequency": 164.813778,
+      "midi": 52
+    },
+    "E#3": {
+      "file": "E#3.json",
+      "name": "E#3",
+      "frequency": 174.614116,
+      "midi": 53
+    },
+    "F3": {
+      "file": "F3.json",
+      "name": "F3",
+      "frequency": 174.614116,
+      "midi": 53
+    },
+    "F#3": {
+      "file": "F#3.json",
+      "name": "F#3",
+      "frequency": 184.997211,
+      "midi": 54
+    },
+    "Gb3": {
+      "file": "Gb3.json",
+      "name": "Gb3",
+      "frequency": 184.997211,
+      "midi": 54
+    },
+    "G3": {
+      "file": "G3.json",
+      "name": "G3",
+      "frequency": 195.997718,
+      "midi": 55
+    },
+    "G#3": {
+      "file": "G#3.json",
+      "name": "G#3",
+      "frequency": 207.652349,
+      "midi": 56
+    },
+    "Ab3": {
+      "file": "Ab3.json",
+      "name": "Ab3",
+      "frequency": 207.652349,
+      "midi": 56
+    },
+    "A3": {
+      "file": "A3.json",
+      "name": "A3",
+      "frequency": 220,
+      "midi": 57
+    },
+    "A#3": {
+      "file": "A#3.json",
+      "name": "A#3",
+      "frequency": 233.081881,
+      "midi": 58
+    },
+    "Bb3": {
+      "file": "Bb3.json",
+      "name": "Bb3",
+      "frequency": 233.081881,
+      "midi": 58
+    },
+    "B3": {
+      "file": "B3.json",
+      "name": "B3",
+      "frequency": 246.941651,
+      "midi": 59
+    },
+    "Cb3": {
+      "file": "Cb3.json",
+      "name": "Cb3",
+      "frequency": 123.470825,
+      "midi": 47
+    },
+    "B#3": {
+      "file": "B#3.json",
+      "name": "B#3",
+      "frequency": 261.625565,
+      "midi": 60
+    }
+  },
+  "4" : {
+    "C4": {
+      "file": "C4.json",
+      "name": "C4",
+      "frequency": 261.625565,
+      "midi": 60
+    },
+    "C#4": {
+      "file": "C#4.json",
+      "name": "C#4",
+      "frequency": 277.182631,
+      "midi": 61
+    },
+    "Db4": {
+      "file": "Db4.json",
+      "name": "Db4",
+      "frequency": 277.182631,
+      "midi": 61
+    },
+    "D4": {
+      "file": "D4.json",
+      "name": "D4",
+      "frequency": 293.664768,
+      "midi": 62
+    },
+    "D#4": {
+      "file": "D#4.json",
+      "name": "D#4",
+      "frequency": 311.126984,
+      "midi": 63
+    },
+    "Eb4": {
+      "file": "Eb4.json",
+      "name": "Eb4",
+      "frequency": 311.126984,
+      "midi": 63
+    },
+    "E4": {
+      "file": "E4.json",
+      "name": "E4",
+      "frequency": 329.627557,
+      "midi": 64
+    },
+    "Fb4": {
+      "file": "Fb4.json",
+      "name": "Fb4",
+      "frequency": 329.627557,
+      "midi": 64
+    },
+    "E#4": {
+      "file": "E#4.json",
+      "name": "E#4",
+      "frequency": 349.228231,
+      "midi": 65
+    },
+    "F4": {
+      "file": "F4.json",
+      "name": "F4",
+      "frequency": 349.228231,
+      "midi": 65
+    },
+    "F#4": {
+      "file": "F#4.json",
+      "name": "F#4",
+      "frequency": 369.994423,
+      "midi": 66
+    },
+    "Gb4": {
+      "file": "Gb4.json",
+      "name": "Gb4",
+      "frequency": 369.994423,
+      "midi": 66
+    },
+    "G4": {
+      "file": "G4.json",
+      "name": "G4",
+      "frequency": 391.995436,
+      "midi": 67
+    },
+    "G#4": {
+      "file": "G#4.json",
+      "name": "G#4",
+      "frequency": 415.304698,
+      "midi": 68
+    },
+    "Ab4": {
+      "file": "Ab4.json",
+      "name": "Ab4",
+      "frequency": 415.304698,
+      "midi": 68
+    },
+    "A4": {
+      "file": "A4.json",
+      "name": "A4",
+      "frequency": 440,
+      "midi": 69
+    },
+    "A#4": {
+      "file": "A#4.json",
+      "name": "A#4",
+      "frequency": 466.163762,
+      "midi": 70
+    },
+    "Bb4": {
+      "file": "Bb4.json",
+      "name": "Bb4",
+      "frequency": 466.163762,
+      "midi": 70
+    },
+    "B4": {
+      "file": "B4.json",
+      "name": "B4",
+      "frequency": 493.883301,
+      "midi": 71
+    },
+    "Cb4": {
+      "file": "Cb4.json",
+      "name": "Cb4",
+      "frequency": 246.941651,
+      "midi": 59
+    },
+    "B#4": {
+      "file": "B#4.json",
+      "name": "B#4",
+      "frequency": 523.251131,
+      "midi": 72
+    }
+  },
+  "5" : {
+    "C5": {
+      "file": "C5.json",
+      "name": "C5",
+      "frequency": 523.251131,
+      "midi": 72
+    },
+    "C#5": {
+      "file": "C#5.json",
+      "name": "C#5",
+      "frequency": 554.365262,
+      "midi": 73
+    },
+    "Db5": {
+      "file": "Db5.json",
+      "name": "Db5",
+      "frequency": 554.365262,
+      "midi": 73
+    },
+    "D5": {
+      "file": "D5.json",
+      "name": "D5",
+      "frequency": 587.329536,
+      "midi": 74
+    },
+    "D#5": {
+      "file": "D#5.json",
+      "name": "D#5",
+      "frequency": 622.253967,
+      "midi": 75
+    },
+    "Eb5": {
+      "file": "Eb5.json",
+      "name": "Eb5",
+      "frequency": 622.253967,
+      "midi": 75
+    },
+    "E5": {
+      "file": "E5.json",
+      "name": "E5",
+      "frequency": 659.255114,
+      "midi": 76
+    },
+    "Fb5": {
+      "file": "Fb5.json",
+      "name": "Fb5",
+      "frequency": 659.255114,
+      "midi": 76
+    },
+    "E#5": {
+      "file": "E#5.json",
+      "name": "E#5",
+      "frequency": 698.456463,
+      "midi": 77
+    },
+    "F5": {
+      "file": "F5.json",
+      "name": "F5",
+      "frequency": 698.456463,
+      "midi": 77
+    },
+    "F#5": {
+      "file": "F#5.json",
+      "name": "F#5",
+      "frequency": 739.988845,
+      "midi": 78
+    },
+    "Gb5": {
+      "file": "Gb5.json",
+      "name": "Gb5",
+      "frequency": 739.988845,
+      "midi": 78
+    },
+    "G5": {
+      "file": "G5.json",
+      "name": "G5",
+      "frequency": 783.990872,
+      "midi": 79
+    },
+    "G#5": {
+      "file": "G#5.json",
+      "name": "G#5",
+      "frequency": 830.609395,
+      "midi": 80
+    },
+    "Ab5": {
+      "file": "Ab5.json",
+      "name": "Ab5",
+      "frequency": 830.609395,
+      "midi": 80
+    },
+    "A5": {
+      "file": "A5.json",
+      "name": "A5",
+      "frequency": 880,
+      "midi": 81
+    },
+    "A#5": {
+      "file": "A#5.json",
+      "name": "A#5",
+      "frequency": 932.327523,
+      "midi": 82
+    },
+    "Bb5": {
+      "file": "Bb5.json",
+      "name": "Bb5",
+      "frequency": 932.327523,
+      "midi": 82
+    },
+    "B5": {
+      "file": "B5.json",
+      "name": "B5",
+      "frequency": 987.766603,
+      "midi": 83
+    },
+    "Cb5": {
+      "file": "Cb5.json",
+      "name": "Cb5",
+      "frequency": 493.883301,
+      "midi": 71
+    },
+    "B#5": {
+      "file": "B#5.json",
+      "name": "B#5",
+      "frequency": 1046.502261,
+      "midi": 84
+    }
+  },
+  "6" : {
+    "C6": {
+      "file": "C6.json",
+      "name": "C6",
+      "frequency": 1046.502261,
+      "midi": 84
+    },
+    "C#6": {
+      "file": "C#6.json",
+      "name": "C#6",
+      "frequency": 1108.730524,
+      "midi": 85
+    },
+    "Db6": {
+      "file": "Db6.json",
+      "name": "Db6",
+      "frequency": 1108.730524,
+      "midi": 85
+    },
+    "D6": {
+      "file": "D6.json",
+      "name": "D6",
+      "frequency": 1174.659072,
+      "midi": 86
+    },
+    "D#6": {
+      "file": "D#6.json",
+      "name": "D#6",
+      "frequency": 1244.507935,
+      "midi": 87
+    },
+    "Eb6": {
+      "file": "Eb6.json",
+      "name": "Eb6",
+      "frequency": 1244.507935,
+      "midi": 87
+    },
+    "E6": {
+      "file": "E6.json",
+      "name": "E6",
+      "frequency": 1318.510228,
+      "midi": 88
+    },
+    "Fb6": {
+      "file": "Fb6.json",
+      "name": "Fb6",
+      "frequency": 1318.510228,
+      "midi": 88
+    },
+    "E#6": {
+      "file": "E#6.json",
+      "name": "E#6",
+      "frequency": 1396.912926,
+      "midi": 89
+    },
+    "F6": {
+      "file": "F6.json",
+      "name": "F6",
+      "frequency": 1396.912926,
+      "midi": 89
+    },
+    "F#6": {
+      "file": "F#6.json",
+      "name": "F#6",
+      "frequency": 1479.977691,
+      "midi": 90
+    },
+    "Gb6": {
+      "file": "Gb6.json",
+      "name": "Gb6",
+      "frequency": 1479.977691,
+      "midi": 90
+    },
+    "G6": {
+      "file": "G6.json",
+      "name": "G6",
+      "frequency": 1567.981744,
+      "midi": 91
+    },
+    "G#6": {
+      "file": "G#6.json",
+      "name": "G#6",
+      "frequency": 1661.21879,
+      "midi": 92
+    },
+    "Ab6": {
+      "file": "Ab6.json",
+      "name": "Ab6",
+      "frequency": 1661.21879,
+      "midi": 92
+    },
+    "A6": {
+      "file": "A6.json",
+      "name": "A6",
+      "frequency": 1760,
+      "midi": 93
+    },
+    "A#6": {
+      "file": "A#6.json",
+      "name": "A#6",
+      "frequency": 1864.655046,
+      "midi": 94
+    },
+    "Bb6": {
+      "file": "Bb6.json",
+      "name": "Bb6",
+      "frequency": 1864.655046,
+      "midi": 94
+    },
+    "B6": {
+      "file": "B6.json",
+      "name": "B6",
+      "frequency": 1975.533205,
+      "midi": 95
+    },
+    "Cb6": {
+      "file": "Cb6.json",
+      "name": "Cb6",
+      "frequency": 987.766603,
+      "midi": 83
+    },
+    "B#6": {
+      "file": "B#6.json",
+      "name": "B#6",
+      "frequency": 2093.004522,
+      "midi": 96
+    }
+  },
+  "7" : {
+    "C7": {
+      "file": "C7.json",
+      "name": "C7",
+      "frequency": 2093.004522,
+      "midi": 96
+    },
+    "C#7": {
+      "file": "C#7.json",
+      "name": "C#7",
+      "frequency": 2217.461048,
+      "midi": 97
+    },
+    "Db7": {
+      "file": "Db7.json",
+      "name": "Db7",
+      "frequency": 2217.461048,
+      "midi": 97
+    },
+    "D7": {
+      "file": "D7.json",
+      "name": "D7",
+      "frequency": 2349.318143,
+      "midi": 98
+    },
+    "D#7": {
+      "file": "D#7.json",
+      "name": "D#7",
+      "frequency": 2489.01587,
+      "midi": 99
+    },
+    "Eb7": {
+      "file": "Eb7.json",
+      "name": "Eb7",
+      "frequency": 2489.01587,
+      "midi": 99
+    },
+    "E7": {
+      "file": "E7.json",
+      "name": "E7",
+      "frequency": 2637.020455,
+      "midi": 100
+    },
+    "Fb7": {
+      "file": "Fb7.json",
+      "name": "Fb7",
+      "frequency": 2637.020455,
+      "midi": 100
+    },
+    "E#7": {
+      "file": "E#7.json",
+      "name": "E#7",
+      "frequency": 2793.825851,
+      "midi": 101
+    },
+    "F7": {
+      "file": "F7.json",
+      "name": "F7",
+      "frequency": 2793.825851,
+      "midi": 101
+    },
+    "F#7": {
+      "file": "F#7.json",
+      "name": "F#7",
+      "frequency": 2959.955382,
+      "midi": 102
+    },
+    "Gb7": {
+      "file": "Gb7.json",
+      "name": "Gb7",
+      "frequency": 2959.955382,
+      "midi": 102
+    },
+    "G7": {
+      "file": "G7.json",
+      "name": "G7",
+      "frequency": 3135.963488,
+      "midi": 103
+    },
+    "G#7": {
+      "file": "G#7.json",
+      "name": "G#7",
+      "frequency": 3322.437581,
+      "midi": 104
+    },
+    "Ab7": {
+      "file": "Ab7.json",
+      "name": "Ab7",
+      "frequency": 3322.437581,
+      "midi": 104
+    },
+    "A7": {
+      "file": "A7.json",
+      "name": "A7",
+      "frequency": 3520,
+      "midi": 105
+    },
+    "A#7": {
+      "file": "A#7.json",
+      "name": "A#7",
+      "frequency": 3729.310092,
+      "midi": 106
+    },
+    "Bb7": {
+      "file": "Bb7.json",
+      "name": "Bb7",
+      "frequency": 3729.310092,
+      "midi": 106
+    },
+    "B7": {
+      "file": "B7.json",
+      "name": "B7",
+      "frequency": 3951.06641,
+      "midi": 107
+    },
+    "Cb7": {
+      "file": "Cb7.json",
+      "name": "Cb7",
+      "frequency": 1975.533205,
+      "midi": 95
+    },
+    "B#7": {
+      "file": "B#7.json",
+      "name": "B#7",
+      "frequency": 4186.009045,
+      "midi": 108
+    }
+  },
+  "8" : {
+    "C8": {
+      "file": "C8.json",
+      "name": "C8",
+      "frequency": 4186.009045,
+      "midi": 108
+    },
+    "C#8": {
+      "file": "C#8.json",
+      "name": "C#8",
+      "frequency": 4434.922096,
+      "midi": 109
+    },
+    "Db8": {
+      "file": "Db8.json",
+      "name": "Db8",
+      "frequency": 4434.922096,
+      "midi": 109
+    },
+    "D8": {
+      "file": "D8.json",
+      "name": "D8",
+      "frequency": 4698.636287,
+      "midi": 110
+    },
+    "D#8": {
+      "file": "D#8.json",
+      "name": "D#8",
+      "frequency": 4978.03174,
+      "midi": 111
+    },
+    "Eb8": {
+      "file": "Eb8.json",
+      "name": "Eb8",
+      "frequency": 4978.03174,
+      "midi": 111
+    },
+    "E8": {
+      "file": "E8.json",
+      "name": "E8",
+      "frequency": 5274.040911,
+      "midi": 112
+    },
+    "Fb8": {
+      "file": "Fb8.json",
+      "name": "Fb8",
+      "frequency": 5274.040911,
+      "midi": 112
+    },
+    "E#8": {
+      "file": "E#8.json",
+      "name": "E#8",
+      "frequency": 5587.651703,
+      "midi": 113
+    },
+    "F8": {
+      "file": "F8.json",
+      "name": "F8",
+      "frequency": 5587.651703,
+      "midi": 113
+    },
+    "F#8": {
+      "file": "F#8.json",
+      "name": "F#8",
+      "frequency": 5919.910763,
+      "midi": 114
+    },
+    "Gb8": {
+      "file": "Gb8.json",
+      "name": "Gb8",
+      "frequency": 5919.910763,
+      "midi": 114
+    },
+    "G8": {
+      "file": "G8.json",
+      "name": "G8",
+      "frequency": 6271.926976,
+      "midi": 115
+    },
+    "G#8": {
+      "file": "G#8.json",
+      "name": "G#8",
+      "frequency": 6644.875161,
+      "midi": 116
+    },
+    "Ab8": {
+      "file": "Ab8.json",
+      "name": "Ab8",
+      "frequency": 6644.875161,
+      "midi": 116
+    },
+    "A8": {
+      "file": "A8.json",
+      "name": "A8",
+      "frequency": 7040,
+      "midi": 117
+    },
+    "A#8": {
+      "file": "A#8.json",
+      "name": "A#8",
+      "frequency": 7458.620184,
+      "midi": 118
+    },
+    "Bb8": {
+      "file": "Bb8.json",
+      "name": "Bb8",
+      "frequency": 7458.620184,
+      "midi": 118
+    },
+    "B8": {
+      "file": "B8.json",
+      "name": "B8",
+      "frequency": 7902.13282,
+      "midi": 119
+    },
+    "Cb8": {
+      "file": "Cb8.json",
+      "name": "Cb8",
+      "frequency": 3951.06641,
+      "midi": 107
+    },
+    "B#8": {
+      "file": "B#8.json",
+      "name": "B#8",
+      "frequency": 8372.01809,
+      "midi": 120
+    }
+  },
+  "modes": {
+    "ionian": {
+      "name": "Ionian",
+      "intervals": [2, 2, 1, 2, 2, 2, 1]
+    },
+    "dorian": {
+      "name": "Dorian",
+      "intervals": [2, 1, 2, 2, 2, 1, 2]
+    },
+    "phrygian": {
+      "name": "Phrygian",
+      "intervals": [1, 2, 2, 2, 1, 2, 2]
+    },
+    "lydian": {
+      "name": "Lydian",
+      "intervals": [2, 2, 2, 1, 2, 2, 1]
+    },
+    "mixolydian": {
+      "name": "Mixolydian",
+      "intervals": [2, 2, 1, 2, 2, 1, 2]
+    },
+    "aeolian": {
+      "name": "Aeolian",
+      "intervals": [2, 1, 2, 2, 1, 2, 2]
+    },
+    "locrian": {
+      "name": "Locrian",
+      "intervals": [1, 2, 2, 1, 2, 2, 2]
+    }
+  },
+  "scales": {
+    "major": {
+      "name": "Major",
+      "intervals": [2, 2, 1, 2, 2, 2, 1]
+    },
+    "minor": {
+      "name": "Minor",
+      "intervals": [2, 1, 2, 2, 1, 2, 2]
+    },
+    "harmonic_minor": {
+      "name": "Harmonic Minor",
+      "intervals": [2, 1, 2, 2, 1, 3, 1]
+    },
+    "melodic_minor": {
+      "name": "Melodic Minor",
+      "intervals": [2, 1, 2, 2, 2, 2, 1]
+    }
+  }
+},
+  "chords": {
+    "major": {
+      "name": "Major",
+      "intervals": [4, 3]
+    },
+    "minor": {
+      "name": "Minor",
+      "intervals": [3, 4]
+    },
+    "diminished": {
+      "name": "Diminished",
+      "intervals": [3, 3]
+    },
+    "augmented": {
+      "name": "Augmented",
+      "intervals": [4, 4]
+    }
+  }
+}, 
+  "chord_progressions": {
+    "I-IV-V": {
+      "name": "I-IV-V",
+      "progression": ["I", "IV", "V"]
+    },
+    "ii-V-I": {
+      "name": "ii-V-I",
+      "progression": ["ii", "V", "I"]
+    },
+    "I-vi-IV-V": {
+      "name": "I-vi-IV-V",
+      "progression": ["I", "vi", "IV", "V"]
+    },
+    "I-IV-vi-V": {
+      "name": "I-IV-vi-V",
+      "progression": ["I", "IV", "vi", "V"]
+    }
+  },
+  "chords": {
+    "major": {
+      "name": "Major",
+      "intervals": [4, 3]
+    },
+    "minor": {
+      "name": "Minor",
+      "intervals": [3, 4]
+    },
+    "diminished": {
+      "name": "Diminished",
+      "intervals": [3, 3]
+    },
+    "augmented": {
+      "name": "Augmented",
+      "intervals": [4, 4]
+    }
+  }
+}

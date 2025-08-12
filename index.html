@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NoteJsonrator - Musical Note Data Generator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --dark-bg: #1a1a2e;
+            --darker-bg: #16213e;
+            --card-bg: rgba(255, 255, 255, 0.1);
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.8);
+            --text-muted: rgba(255, 255, 255, 0.6);
+            --border-color: rgba(255, 255, 255, 0.2);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            --shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--primary-gradient);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 118, 117, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 60%, rgba(99, 102, 241, 0.2) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-20px) scale(1.05); }
+        }
+
+        /* Header */
+        .header {
+            padding: 2rem 0;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .hero {
+            margin-bottom: 4rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 2vw, 1.3rem);
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            font-weight: 300;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .stat {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Controls */
+        .controls {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow);
+        }
+
+        .controls-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .control-group label {
+            font-weight: 500;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        input, select {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.8rem;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        input::placeholder {
+            color: var(--text-muted);
+        }
+
+        /* Piano Keyboard */
+        .piano-container {
+            margin: 2rem 0;
+            padding: 2rem;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .piano-title {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .piano {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            height: 120px;
+            background: linear-gradient(to bottom, #2a2a2a, #1a1a1a);
+            border-radius: 8px;
+            padding: 10px;
+            box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.3);
+            overflow-x: auto;
+            min-width: 700px;
+        }
+
+        .piano-key {
+            position: relative;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            user-select: none;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 500;
+            border-radius: 0 0 4px 4px;
+        }
+
+        .white-key {
+            width: 40px;
+            height: 100px;
+            background: linear-gradient(to bottom, #fafafa, #e0e0e0);
+            border: 1px solid #ccc;
+            color: #333;
+            padding-bottom: 8px;
+        }
+
+        .white-key:hover {
+            background: linear-gradient(to bottom, #f0f0f0, #d5d5d5);
+            transform: translateY(2px);
+        }
+
+        .white-key:active, .white-key.playing {
+            background: linear-gradient(to bottom, #667eea, #5a6fd8);
+            color: white;
+            transform: translateY(4px);
+        }
+
+        .black-key {
+            width: 25px;
+            height: 65px;
+            background: linear-gradient(to bottom, #333, #111);
+            border: 1px solid #000;
+            color: white;
+            margin-left: -12.5px;
+            margin-right: -12.5px;
+            z-index: 2;
+            padding-bottom: 8px;
+        }
+
+        .black-key:hover {
+            background: linear-gradient(to bottom, #444, #222);
+            transform: translateY(2px);
+        }
+
+        .black-key:active, .black-key.playing {
+            background: linear-gradient(to bottom, #764ba2, #6a4190);
+            transform: translateY(4px);
+        }
+
+        /* Note Grid */
+        .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .note-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .note-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--accent-gradient);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .note-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .note-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(102, 126, 234, 0.4);
+        }
+
+        .note-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .note-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .note-octave {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-left: auto;
+        }
+
+        .note-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .note-detail {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .note-detail-label {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .note-detail-value {
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .note-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .btn {
+            background: var(--accent-gradient);
+            border: none;
+            border-radius: 6px;
+            padding: 0.5rem 1rem;
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: var(--shadow-hover);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .modal-header {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            font-weight: 700;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .modal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .modal-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .modal-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 4rem;
+            padding: 2rem 0;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--text-primary);
+        }
+
+        /* Loading */
+        .loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            padding: 3rem;
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+        }
+
+        .spinner {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--border-color);
+            border-top: 2px solid var(--text-primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1rem;
+            }
+
+            .controls-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .notes-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .piano {
+                min-width: 500px;
+            }
+
+            .white-key {
+                width: 30px;
+                height: 80px;
+            }
+
+            .black-key {
+                width: 20px;
+                height: 50px;
+                margin-left: -10px;
+                margin-right: -10px;
+            }
+        }
+
+        /* Utility classes */
+        .hidden { display: none !important; }
+        .text-center { text-align: center; }
+        .mb-2 { margin-bottom: 1rem; }
+        .mt-2 { margin-top: 1rem; }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-gradient);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #5a9cfc 0%, #00e8fc 100%);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <div class="hero">
+                <h1>NoteJsonrator</h1>
+                <p>Comprehensive musical note data generator creating detailed JSON information for all musical notes across multiple octaves</p>
+                
+                <div class="stats">
+                    <div class="stat">
+                        <span class="stat-number" id="totalNotes">189</span>
+                        <div class="stat-label">Total Notes</div>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">9</span>
+                        <div class="stat-label">Octaves</div>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">21</span>
+                        <div class="stat-label">Note Types</div>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">100%</span>
+                        <div class="stat-label">Accuracy</div>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <a href="rhythm-learning-game.html" class="btn">
+                        <i class="fas fa-music"></i> Rhythm Learning Game
+                    </a>
+                    <button class="btn btn-secondary" onclick="downloadAllData()">
+                        <i class="fas fa-download"></i> Download All Data
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="controls">
+            <div class="controls-grid">
+                <div class="control-group">
+                    <label for="searchInput">Search Notes</label>
+                    <input type="text" id="searchInput" placeholder="Search by note name, frequency, or MIDI..." oninput="filterNotes()">
+                </div>
+                <div class="control-group">
+                    <label for="octaveFilter">Filter by Octave</label>
+                    <select id="octaveFilter" onchange="filterNotes()">
+                        <option value="">All Octaves</option>
+                        <option value="0">Octave 0</option>
+                        <option value="1">Octave 1</option>
+                        <option value="2">Octave 2</option>
+                        <option value="3">Octave 3</option>
+                        <option value="4">Octave 4</option>
+                        <option value="5">Octave 5</option>
+                        <option value="6">Octave 6</option>
+                        <option value="7">Octave 7</option>
+                        <option value="8">Octave 8</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="typeFilter">Filter by Type</label>
+                    <select id="typeFilter" onchange="filterNotes()">
+                        <option value="">All Types</option>
+                        <option value="natural">Natural Notes</option>
+                        <option value="sharp">Sharp Notes</option>
+                        <option value="flat">Flat Notes</option>
+                        <option value="enharmonic">Enharmonic</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="piano-container">
+            <h2 class="piano-title">Interactive Piano</h2>
+            <div class="piano" id="piano">
+                <!-- Piano keys will be generated by JavaScript -->
+            </div>
+        </div>
+
+        <div id="notesContainer">
+            <div class="loading">
+                <div class="spinner"></div>
+                Loading musical note data...
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="container">
+            <div class="footer-links">
+                <a href="#" class="footer-link">About</a>
+                <a href="#" class="footer-link">Documentation</a>
+                <a href="https://github.com" class="footer-link" target="_blank">GitHub</a>
+                <a href="rhythm-learning-game.html" class="footer-link">Rhythm Game</a>
+            </div>
+            <p>&copy; 2025 NoteJsonrator. Generating beautiful musical data.</p>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="noteModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div class="modal-header">
+                <div class="modal-title" id="modalTitle">Note Details</div>
+            </div>
+            <div id="modalBody">
+                <!-- Modal content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let allNotes = [];
+        let filteredNotes = [];
+        let audioContext;
+        let currentlyPlayingNote = null;
+
+        // Initialize audio context
+        function initAudioContext() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        // Play note with Web Audio API
+        function playNote(frequency, duration = 0.5) {
+            // Validate frequency
+            if (!frequency || !isFinite(frequency) || frequency <= 0) {
+                console.warn('Invalid frequency:', frequency);
+                return;
+            }
+            
+            initAudioContext();
+            
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.setValueAtTime(frequency, audioContext.currentTime);
+            oscillator.type = 'sine';
+            
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + duration);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + duration);
+        }
+
+        // Generate piano keyboard
+        function generatePiano() {
+            const piano = document.getElementById('piano');
+            const notes = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+            const whiteNotes = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
+            const blackNotes = ['C#', 'D#', 'F#', 'G#', 'A#'];
+            
+            // Generate octave 4 for the piano display
+            for (let note of whiteNotes) {
+                const key = document.createElement('div');
+                key.className = 'piano-key white-key';
+                key.textContent = note;
+                key.dataset.note = `${note}4`;
+                
+                key.addEventListener('click', () => {
+                    const noteData = allNotes.find(n => n.name === `${note}4`);
+                    if (noteData) {
+                        playNote(noteData.physics?.frequency || noteData.frequency);
+                        key.classList.add('playing');
+                        setTimeout(() => key.classList.remove('playing'), 200);
+                    }
+                });
+                
+                piano.appendChild(key);
+                
+                // Add black keys after certain white keys
+                if (['C', 'D', 'F', 'G', 'A'].includes(note)) {
+                    const blackNote = note === 'C' ? 'Db' :
+                                    note === 'D' ? 'Eb' : 'D#'
+                                    note === 'F' ? 'Gb' : 'F#'
+                                    note === 'G' ? 'Ab' : 'G#';
+
+                    const blackKey = document.createElement('div');
+                    blackKey.className = 'piano-key black-key';
+                    blackKey.textContent = blackNote.replace('#', '♯');
+                    blackKey.dataset.note = `${blackNote}4`;
+                    
+                    blackKey.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const noteData = allNotes.find(n => n.name === `${blackNote}4`);
+                        if (noteData) {
+                            playNote(noteData.physics?.frequency || noteData.frequency);
+                            blackKey.classList.add('playing');
+                            setTimeout(() => blackKey.classList.remove('playing'), 200);
+                        }
+                    });
+                    
+                    piano.appendChild(blackKey);
+                }
+            }
+        }
+
+        // Load note data
+        async function loadNotes() {
+            try {
+                const response = await fetch('notes_json/index.json');
+                const indexData = await response.json();
+                
+                // Load individual note files
+                const notePromises = Object.entries(indexData.notes).map(async ([noteName, noteInfo]) => {
+                    try {
+                        // Properly encode the filename to handle # characters
+                        const encodedFile = noteInfo.file.replace('#', '%23');
+                        const noteResponse = await fetch(`notes_json/${encodedFile}`);
+                        const noteData = await noteResponse.json();
+                        return noteData;
+                    } catch (error) {
+                        console.warn(`Failed to load ${noteInfo.file}:`, error);
+                        return null;
+                    }
+                });
+
+                const loadedNotes = await Promise.all(notePromises);
+                allNotes = loadedNotes.filter(note => note !== null);
+                filteredNotes = [...allNotes];
+                
+                // Update total notes count
+                document.getElementById('totalNotes').textContent = allNotes.length;
+                
+                displayNotes();
+                generatePiano();
+            } catch (error) {
+                console.error('Error loading notes:', error);
+                document.getElementById('notesContainer').innerHTML = `
+                    <div class="loading">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        Error loading note data. Please ensure the notes_json directory exists.
+                    </div>
+                `;
+            }
+        }
+
+        // Display notes in grid
+        function displayNotes() {
+            const container = document.getElementById('notesContainer');
+            
+            if (filteredNotes.length === 0) {
+                container.innerHTML = `
+                    <div class="loading">
+                        <i class="fas fa-search"></i>
+                        No notes found matching your criteria.
+                    </div>
+                `;
+                return;
+            }
+
+            const notesGrid = document.createElement('div');
+            notesGrid.className = 'notes-grid';
+            
+            filteredNotes.forEach(note => {
+                const noteCard = createNoteCard(note);
+                notesGrid.appendChild(noteCard);
+            });
+            
+            container.innerHTML = '';
+            container.appendChild(notesGrid);
+        }
+
+        // Create individual note card
+        function createNoteCard(note) {
+            const card = document.createElement('div');
+            card.className = 'note-card';
+            
+            const displayName = note.name || note.id;
+            const octave = displayName.match(/\d+$/)?.[0] || '';
+            const noteName = displayName.replace(/\d+$/, '').replace('#', '♯').replace('b', '♭');
+            
+            card.innerHTML = `
+                <div class="note-header">
+                    <div class="note-name">${noteName}</div>
+                    <div class="note-octave">Octave ${octave}</div>
+                </div>
+                <div class="note-info">
+                    <div class="note-detail">
+                        <div class="note-detail-label">Frequency</div>
+                        <div class="note-detail-value">${(note.physics?.frequency || note.frequency)?.toFixed(2)} Hz</div>
+                    </div>
+                    <div class="note-detail">
+                        <div class="note-detail-label">MIDI</div>
+                        <div class="note-detail-value">${note.physics?.midiNumber || note.midiNumber || 'N/A'}</div>
+                    </div>
+                    <div class="note-detail">
+                        <div class="note-detail-label">Wavelength</div>
+                        <div class="note-detail-value">${(note.physics?.wavelength || note.wavelength)?.toFixed(2)} m</div>
+                    </div>
+                    <div class="note-detail">
+                        <div class="note-detail-label">Circle of Fifths</div>
+                        <div class="note-detail-value">${note.circleOfFifthsPosition || 'N/A'}</div>
+                    </div>
+                </div>
+                <div class="note-actions">
+                    <button class="btn" onclick="playNote(${note.physics?.frequency || note.frequency})">
+                        <i class="fas fa-play"></i> Play
+                    </button>
+                    <button class="btn btn-secondary" onclick="showNoteDetails('${note.id || note.name}')">
+                        <i class="fas fa-info-circle"></i> Details
+                    </button>
+                    <button class="btn btn-secondary" onclick="downloadNote('${note.id || note.name}')">
+                        <i class="fas fa-download"></i> JSON
+                    </button>
+                </div>
+            `;
+            
+            return card;
+        }
+
+        // Filter notes based on search and filters
+        function filterNotes() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const octaveFilter = document.getElementById('octaveFilter').value;
+            const typeFilter = document.getElementById('typeFilter').value;
+            
+            filteredNotes = allNotes.filter(note => {
+                const displayName = note.name || note.id || '';
+                const searchMatch = !search || 
+                    displayName.toLowerCase().includes(search) ||
+                    (note.physics?.frequency || note.frequency)?.toString().includes(search) ||
+                    (note.physics?.midiNumber || note.midiNumber)?.toString().includes(search);
+                
+                const octaveMatch = !octaveFilter || 
+                    displayName.match(/\d+$/)?.[0] === octaveFilter;
+                
+                let typeMatch = true;
+                if (typeFilter) {
+                    const notePart = displayName.replace(/\d+$/, '');
+                    switch (typeFilter) {
+                        case 'natural':
+                            typeMatch = !notePart.includes('#') && !notePart.includes('b');
+                            break;
+                        case 'sharp':
+                            typeMatch = notePart.includes('#');
+                            break;
+                        case 'flat':
+                            typeMatch = notePart.includes('b');
+                            break;
+                        case 'enharmonic':
+                            typeMatch = ['E#', 'B#', 'Fb', 'Cb'].some(e => notePart.includes(e));
+                            break;
+                    }
+                }
+                
+                return searchMatch && octaveMatch && typeMatch;
+            });
+            
+            displayNotes();
+        }
+
+        // Show detailed note information in modal
+        function showNoteDetails(noteId) {
+            const note = allNotes.find(n => (n.id || n.name) === noteId);
+            if (!note) return;
+            
+            const modal = document.getElementById('noteModal');
+            const title = document.getElementById('modalTitle');
+            const body = document.getElementById('modalBody');
+            
+            const displayName = note.name || note.id;
+            title.textContent = `${displayName.replace('#', '♯').replace('b', '♭')} - Detailed Information`;
+            
+            body.innerHTML = `
+                <div class="modal-grid">
+                    <div class="modal-section">
+                        <h3>Physical Properties</h3>
+                        <div class="note-detail mb-2">
+                            <div class="note-detail-label">Frequency</div>
+                            <div class="note-detail-value">${(note.physics?.frequency || note.frequency)?.toFixed(6)} Hz</div>
+                        </div>
+                        <div class="note-detail mb-2">
+                            <div class="note-detail-label">Wavelength</div>
+                            <div class="note-detail-value">${(note.physics?.wavelength || note.wavelength)?.toFixed(6)} m</div>
+                        </div>
+                        <div class="note-detail mb-2">
+                            <div class="note-detail-label">Period</div>
+                            <div class="note-detail-value">${(note.physics?.period || note.period)?.toFixed(6)} s</div>
+                        </div>
+                        <div class="note-detail">
+                            <div class="note-detail-label">MIDI Number</div>
+                            <div class="note-detail-value">${note.physics?.midiNumber || note.midiNumber || 'N/A'}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="modal-section">
+                        <h3>Music Theory</h3>
+                        <div class="note-detail mb-2">
+                            <div class="note-detail-label">Circle of Fifths</div>
+                            <div class="note-detail-value">${note.circleOfFifthsPosition || 'N/A'}</div>
+                        </div>
+                        <div class="note-detail mb-2">
+                            <div class="note-detail-label">Major Scale</div>
+                            <div class="note-detail-value">${note.scales?.major?.join(', ') || 'N/A'}</div>
+                        </div>
+                        <div class="note-detail">
+                            <div class="note-detail-label">Natural Minor</div>
+                            <div class="note-detail-value">${note.scales?.naturalMinor?.join(', ') || 'N/A'}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="modal-section">
+                        <h3>Notation Data</h3>
+                        <div class="note-detail mb-2">
+                            <div class="note-detail-label">Treble Clef</div>
+                            <div class="note-detail-value">Line ${note.staffPositions?.treble || 'N/A'}</div>
+                        </div>
+                        <div class="note-detail mb-2">
+                            <div class="note-detail-label">Bass Clef</div>
+                            <div class="note-detail-value">Line ${note.staffPositions?.bass || 'N/A'}</div>
+                        </div>
+                        <div class="note-detail">
+                            <div class="note-detail-label">Alto Clef</div>
+                            <div class="note-detail-value">Line ${note.staffPositions?.alto || 'N/A'}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="modal-section">
+                        <h3>Harmonics</h3>
+                        ${note.harmonics ? note.harmonics.slice(0, 4).map((harmonic, i) => `
+                            <div class="note-detail mb-2">
+                                <div class="note-detail-label">${harmonic.name || `${i + 1}${i === 0 ? 'st' : i === 1 ? 'nd' : i === 2 ? 'rd' : 'th'} Harmonic`}</div>
+                                <div class="note-detail-value">${harmonic.frequency?.toFixed(2)} Hz</div>
+                            </div>
+                        `).join('') : '<div class="note-detail-value">No harmonic data available</div>'}
+                    </div>
+                </div>
+                
+                <div class="note-actions mt-2 text-center">
+                    <button class="btn" onclick="playNote(${note.physics?.frequency || note.frequency})">
+                        <i class="fas fa-play"></i> Play Note
+                    </button>
+                    <button class="btn btn-secondary" onclick="downloadNote('${note.id || note.name}')">
+                        <i class="fas fa-download"></i> Download JSON
+                    </button>
+                </div>
+            `;
+            
+            modal.classList.add('active');
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('noteModal').classList.remove('active');
+        }
+
+        // Download individual note data
+        function downloadNote(noteId) {
+            const note = allNotes.find(n => (n.id || n.name) === noteId);
+            if (!note) return;
+            
+            const dataStr = JSON.stringify(note, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            
+            const exportFileDefaultName = `${noteId}.json`;
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+        }
+
+        // Download all notes data
+        function downloadAllData() {
+            const dataStr = JSON.stringify(allNotes, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', 'all_notes.json');
+            linkElement.click();
+        }
+
+        // Close modal when clicking outside
+        document.addEventListener('click', (e) => {
+            const modal = document.getElementById('noteModal');
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', () => {
+            loadNotes();
+        });
+    </script>
+</body>
+</html>

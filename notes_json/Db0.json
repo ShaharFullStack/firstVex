@@ -1,0 +1,304 @@
+{
+  "id": "Db0",
+  "name": "Db0",
+  "displayName": "Db0",
+  "note": "Db",
+  "octave": 0,
+  "enharmonic": "C#0",
+  "isNatural": false,
+  "accidental": "flat",
+  "physics": {
+    "frequency": 17.323914,
+    "wavelength": 19.7992,
+    "period": 0.05772367,
+    "midiNumber": 13
+  },
+  "theory": {
+    "semitoneFromC": 1,
+    "intervalFromC4": -47,
+    "circleOfFifths": -5,
+    "scaleDegreeName": "Di"
+  },
+  "harmonics": [
+    {
+      "number": 1,
+      "frequency": 17.32,
+      "approximateNote": "C#0",
+      "interval": "unison"
+    },
+    {
+      "number": 2,
+      "frequency": 34.65,
+      "approximateNote": "C#1",
+      "interval": "octave"
+    },
+    {
+      "number": 3,
+      "frequency": 51.97,
+      "approximateNote": "G#1",
+      "interval": "perfect fifth"
+    },
+    {
+      "number": 4,
+      "frequency": 69.3,
+      "approximateNote": "C#2",
+      "interval": "octave"
+    },
+    {
+      "number": 5,
+      "frequency": 86.62,
+      "approximateNote": "F2",
+      "interval": "major third"
+    },
+    {
+      "number": 6,
+      "frequency": 103.94,
+      "approximateNote": "G#2",
+      "interval": "perfect fifth"
+    },
+    {
+      "number": 7,
+      "frequency": 121.27,
+      "approximateNote": "B2",
+      "interval": "minor seventh"
+    },
+    {
+      "number": 8,
+      "frequency": 138.59,
+      "approximateNote": "C#3",
+      "interval": "octave"
+    }
+  ],
+  "scales": {
+    "major": {
+      "notes": [
+        "Db0",
+        "Eb0",
+        "F0",
+        "Gb0",
+        "Ab0",
+        "Bb0",
+        "C1"
+      ],
+      "intervals": [
+        0,
+        2,
+        4,
+        5,
+        7,
+        9,
+        11
+      ],
+      "formula": "W-W-H-W-W-W-H"
+    },
+    "minor": {
+      "notes": [
+        "Db0",
+        "Eb0",
+        "Fb0",
+        "Gb0",
+        "Ab0",
+        "A0",
+        "Cb0"
+      ],
+      "intervals": [
+        0,
+        2,
+        3,
+        5,
+        7,
+        8,
+        10
+      ],
+      "formula": "W-H-W-W-H-W-W"
+    },
+    "chromatic": {
+      "notes": [
+        "Db0",
+        "D0",
+        "Eb0",
+        "Fb0",
+        "F0",
+        "Gb0",
+        "G0",
+        "Ab0",
+        "A0",
+        "Bb0",
+        "Cb0",
+        "C1"
+      ],
+      "intervals": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "formula": "H-H-H-H-H-H-H-H-H-H-H-H"
+    }
+  },
+  "chords": {
+    "major": {
+      "notes": [
+        "Db0",
+        "F0",
+        "Ab0"
+      ],
+      "intervals": [
+        0,
+        4,
+        7
+      ],
+      "symbol": "Db"
+    },
+    "minor": {
+      "notes": [
+        "Db0",
+        "Fb0",
+        "Ab0"
+      ],
+      "intervals": [
+        0,
+        3,
+        7
+      ],
+      "symbol": "Dbm"
+    },
+    "diminished": {
+      "notes": [
+        "Db0",
+        "Fb0",
+        "G0"
+      ],
+      "intervals": [
+        0,
+        3,
+        6
+      ],
+      "symbol": "Db°"
+    },
+    "augmented": {
+      "notes": [
+        "Db0",
+        "F0",
+        "A0"
+      ],
+      "intervals": [
+        0,
+        4,
+        8
+      ],
+      "symbol": "Db+"
+    },
+    "dom7": {
+      "notes": [
+        "Db0",
+        "F0",
+        "Ab0",
+        "Cb0"
+      ],
+      "intervals": [
+        0,
+        4,
+        7,
+        10
+      ],
+      "symbol": "Db7"
+    },
+    "maj7": {
+      "notes": [
+        "Db0",
+        "F0",
+        "Ab0",
+        "C1"
+      ],
+      "intervals": [
+        0,
+        4,
+        7,
+        11
+      ],
+      "symbol": "DbM7"
+    },
+    "min7": {
+      "notes": [
+        "Db0",
+        "Fb0",
+        "Ab0",
+        "Cb0"
+      ],
+      "intervals": [
+        0,
+        3,
+        7,
+        10
+      ],
+      "symbol": "Dbm7"
+    },
+    "dim7": {
+      "notes": [
+        "Db0",
+        "Fb0",
+        "G0",
+        "Bb0"
+      ],
+      "intervals": [
+        0,
+        3,
+        6,
+        9
+      ],
+      "symbol": "Db°7"
+    }
+  },
+  "notation": {
+    "treble": {
+      "line": -13.5,
+      "ledgerLines": 14,
+      "symbol": "𝄞"
+    },
+    "bass": {
+      "line": -7.5,
+      "ledgerLines": 8,
+      "symbol": "𝄢"
+    },
+    "alto": {
+      "line": -10.5,
+      "ledgerLines": 11,
+      "symbol": "𝄡"
+    }
+  },
+  "vexflow": {
+    "key": "db/0",
+    "duration": "q",
+    "accidental": "b",
+    "staveNote": {
+      "keys": [
+        "db/0"
+      ],
+      "duration": "q"
+    },
+    "examples": {
+      "basic": "new VF.StaveNote({keys: ['db/0'], duration: 'q'})",
+      "withAccidental": "new VF.StaveNote({keys: ['db/0'], duration: 'q'}).addAccidental(0, new VF.Accidental('b'))"
+    }
+  },
+  "meta": {
+    "generated": "2025-08-12T17:05:32.022Z",
+    "version": "2.2",
+    "encoding": "UTF-8",
+    "fixes": [
+      "circle-of-fifths",
+      "notation-consistency",
+      "validation-added",
+      "enharmonic-equivalents-restored"
+    ]
+  }
+}

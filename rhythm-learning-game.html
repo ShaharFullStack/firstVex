@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rhythm Learning Game - VexFlow Edition</title>
+    <script src="https://unpkg.com/vexflow@4.2.2/build/cjs/vexflow.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            overflow-x: auto;
+        }
+
+        .game-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        .game-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .game-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .control-panel {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .control-row {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .control-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .control-group label {
+            font-weight: 600;
+            color: #555;
+        }
+
+        select, button, input[type="range"] {
+            padding: 8px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        select:focus, button:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            cursor: pointer;
+            border: none;
+            min-width: 100px;
+        }
+
+        button:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .score-board {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255,255,255,0.95);
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .score-item {
+            text-align: center;
+        }
+
+        .score-item h3 {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .score-item span {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .level-indicator {
+            color: #667eea;
+        }
+
+        .notation-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #vexflow-output {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .pattern-info {
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .pattern-info h3 {
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .metronome-visual {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            transition: all 0.1s ease;
+            position: relative;
+        }
+
+        .metronome-visual.active {
+            background: #667eea;
+            transform: scale(1.1);
+        }
+
+        .metronome-visual::after {
+            content: '';
+            width: 4px;
+            height: 25px;
+            background: #333;
+            border-radius: 2px;
+            transition: all 0.1s ease;
+        }
+
+        .metronome-visual.active::after {
+            background: white;
+        }
+
+        .feedback {
+            text-align: center;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #c3e6cb;
+        }
+
+        .feedback.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #f1b2b7;
+        }
+
+        .feedback.neutral {
+            background: #e2e3e5;
+            color: #383d41;
+            border: 2px solid #d6d8db;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 5px;
+            transition: width 0.5s ease;
+        }
+
+        .tap-area {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            padding: 40px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin: 20px 0;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            user-select: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tap-area:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .tap-area:active {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .tap-area::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.3s ease;
+        }
+
+        .tap-area.tap-effect::before {
+            width: 200px;
+            height: 200px;
+        }
+
+        .instructions {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .instructions h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .instructions ul {
+            list-style-position: inside;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .game-container {
+                padding: 10px;
+            }
+
+            .game-header h1 {
+                font-size: 2rem;
+            }
+
+            .control-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .score-board {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .notation-container {
+                padding: 15px;
+            }
+
+            .tap-area {
+                padding: 30px 20px;
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .control-panel {
+                padding: 15px;
+            }
+
+            .score-board {
+                padding: 15px;
+            }
+
+            .control-group {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            select, button {
+                flex: 1;
+                max-width: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <h1>🎵 Rhythm Learning Game</h1>
+            <p>Master rhythm patterns with interactive VexFlow notation</p>
+        </div>
+
+        <div class="instructions">
+            <h3>How to Play:</h3>
+            <ul>
+                <li>Select your difficulty level and tempo</li>
+                <li>Listen to the rhythm pattern and watch the notation</li>
+                <li>Tap the rhythm on the tap area below</li>
+                <li>Get feedback on your timing accuracy</li>
+                <li>Complete patterns to unlock new levels</li>
+            </ul>
+        </div>
+
+        <div class="control-panel">
+            <div class="control-row">
+                <div class="control-group">
+                    <label for="difficulty-select">Difficulty:</label>
+                    <select id="difficulty-select">
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="tempo-slider">Tempo:</label>
+                    <input type="range" id="tempo-slider" min="60" max="140" value="100">
+                    <span id="tempo-display">100 BPM</span>
+                </div>
+            </div>
+
+            <div class="control-row">
+                <button id="new-pattern-btn">New Pattern</button>
+                <button id="play-pattern-btn">Play Pattern</button>
+                <button id="start-practice-btn">Start Practice</button>
+                <button id="stop-btn">Stop</button>
+            </div>
+        </div>
+
+        <div class="score-board">
+            <div class="score-item">
+                <h3>Level</h3>
+                <span id="level-display" class="level-indicator">1</span>
+            </div>
+            <div class="score-item">
+                <h3>Score</h3>
+                <span id="score-display">0</span>
+            </div>
+            <div class="score-item">
+                <h3>Accuracy</h3>
+                <span id="accuracy-display">0%</span>
+            </div>
+            <div class="score-item">
+                <h3>Pattern</h3>
+                <span id="pattern-display">1/10</span>
+            </div>
+        </div>
+
+        <div class="notation-container">
+            <div class="pattern-info">
+                <h3 id="pattern-title">Select a difficulty to begin</h3>
+                <p id="pattern-description">Choose your level and generate a rhythm pattern to start learning</p>
+            </div>
+            
+            <div class="metronome-visual" id="metronome-visual"></div>
+            
+            <div id="vexflow-output"></div>
+            
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <button class="tap-area" id="tap-area">
+            <span>🎯 Tap Here to Match the Rhythm</span>
+        </button>
+
+        <div class="feedback neutral" id="feedback">
+            Ready to start! Select your settings and generate a pattern.
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Rhythm Learning Game - VexFlow Implementation
+         * 
+         * This comprehensive rhythm game uses VexFlow for music notation rendering
+         * and provides interactive learning experience with timing accuracy feedback.
+         */
+
+        class RhythmLearningGame {
+            constructor() {
+                // Game state
+                this.currentLevel = 1;
+                this.score = 0;
+                this.currentPattern = null;
+                this.currentPatternIndex = 0;
+                this.isPlaying = false;
+                this.isPracticing = false;
+                this.tempo = 100;
+                this.difficulty = 'beginner';
+                
+                // Timing and audio
+                this.audioContext = null;
+                this.metronomeInterval = null;
+                this.patternTimeout = null;
+                this.userTaps = [];
+                this.expectedTaps = [];
+                this.practiceStartTime = 0;
+                this.currentBeat = 0;
+                this.totalBeats = 0;
+                
+                // VexFlow components
+                this.renderer = null;
+                this.context = null;
+                this.stave = null;
+                
+                // Performance tracking
+                this.totalAttempts = 0;
+                this.correctAttempts = 0;
+                this.patternsCompleted = 0;
+                
+                // Initialize the game
+                this.initializeAudio();
+                this.setupEventListeners();
+                this.setupVexFlow();
+                this.loadRhythmPatterns();
+                
+                console.log('Rhythm Learning Game initialized with VexFlow');
+            }
+
+            /**
+             * Initialize Web Audio API context for metronome and sound generation
+             */
+            async initializeAudio() {
+                try {
+                    this.audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    console.log('Audio context initialized successfully');
+                } catch (error) {
+                    console.warn('Audio context initialization failed:', error);
+                    this.showFeedback('Audio not available. Visual feedback only.', 'neutral');
+                }
+            }
+
+            /**
+             * Set up all event listeners for game controls
+             */
+            setupEventListeners() {
+                // Control panel events
+                document.getElementById('difficulty-select').addEventListener('change', (e) => {
+                    this.difficulty = e.target.value;
+                    this.resetGame();
+                });
+
+                document.getElementById('tempo-slider').addEventListener('input', (e) => {
+                    this.tempo = parseInt(e.target.value);
+                    document.getElementById('tempo-display').textContent = `${this.tempo} BPM`;
+                });
+
+                // Button events
+                document.getElementById('new-pattern-btn').addEventListener('click', () => this.generateNewPattern());
+                document.getElementById('play-pattern-btn').addEventListener('click', () => this.playPattern());
+                document.getElementById('start-practice-btn').addEventListener('click', () => this.startPractice());
+                document.getElementById('stop-btn').addEventListener('click', () => this.stopAll());
+
+                // Tap area events
+                const tapArea = document.getElementById('tap-area');
+                tapArea.addEventListener('click', (e) => this.handleTap(e));
+                tapArea.addEventListener('touchstart', (e) => {
+                    e.preventDefault();
+                    this.handleTap(e);
+                });
+
+                // Keyboard support
+                document.addEventListener('keydown', (e) => {
+                    if (e.code === 'Space') {
+                        e.preventDefault();
+                        this.handleTap(e);
+                    }
+                });
+            }
+
+            /**
+             * Initialize VexFlow renderer and context for music notation
+             */
+            setupVexFlow() {
+                const outputDiv = document.getElementById('vexflow-output');
+                outputDiv.innerHTML = ''; // Clear any existing content
+
+                // Create VexFlow renderer with responsive dimensions
+                const width = Math.min(800, outputDiv.clientWidth);
+                const height = 150;
+
+                this.renderer = new VF.Renderer(outputDiv, VF.Renderer.Backends.SVG);
+                this.renderer.resize(width, height);
+                this.context = this.renderer.getContext();
+                this.context.setFont('Arial', 10);
+
+                console.log('VexFlow renderer initialized:', width, 'x', height);
+            }
+
+            /**
+             * Define comprehensive rhythm patterns for each difficulty level
+             * Each pattern includes VexFlow note data and timing information
+             */
+            loadRhythmPatterns() {
+                this.rhythmPatterns = {
+                    beginner: [
+                        {
+                            name: "Whole Notes",
+                            description: "One note per measure - very slow and steady",
+                            notes: [{ duration: 'w', keys: ['b/4'] }],
+                            timing: [0], // Beat positions in quarter notes
+                            measures: 1
+                        },
+                        {
+                            name: "Half Notes",
+                            description: "Two notes per measure - steady rhythm",
+                            notes: [
+                                { duration: 'h', keys: ['b/4'] },
+                                { duration: 'h', keys: ['b/4'] }
+                            ],
+                            timing: [0, 2],
+                            measures: 1
+                        },
+                        {
+                            name: "Quarter Notes",
+                            description: "Four steady beats - the foundation of rhythm",
+                            notes: [
+                                { duration: 'q', keys: ['b/4'] },
+                                { duration: 'q', keys: ['b/4'] },
+                                { duration: 'q', keys: ['b/4'] },
+                                { duration: 'q', keys: ['b/4'] }
+                            ],
+                            timing: [0, 1, 2, 3],
+                            measures: 1
+                        },
+                        {
+                            name: "Quarter and Half Mix",
+                            description: "Mix of quarter and half notes",
+                            notes: [
+                                { duration: 'q', keys: ['b/4'] },
+                                { duration: 'q', keys: ['b/4'] },
+                                { duration: 'h', keys: ['b/4'] }
+                            ],
+                            timing: [0, 1, 2],
+                            measures: 1
+                        }
+                    ],
+                    intermediate: [
+                        {
+                            name: "Eighth Notes",
+                            description: "Eight notes per measure - twice as fast as quarters",
+                            notes: [
+                                { duration: '8', keys: ['b/4'] },
+                                { duration: '8', keys: ['b/4'] },
+                                { duration: '8', keys: ['b/4'] },
+                                { duration: '8', keys: ['b/4'] },
+                                { duration: '8', keys: ['b/4'] },
+                                { duration: '8', keys: ['b/4'] },
+                                { duration: '8', keys: ['b/4'] },
+                                { duration: '8', keys: ['b/4'] }
+                            ],
+                            timing: [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5],
+                            measures: 1
+                        },
+                        {
+                            name: "Quarter-Eighth Pattern",
+                            description: "Quarter note followed by two eighths - common pattern",
+                            notes: [
+                                { duration: 'q', keys: ['b/4'] },
+                                { duration: '8', keys: ['b/4'] },
+                                { duration: '8', keys: ['b/4'] },
+                                { duration: 'q', keys: ['b/4'] }
+                            ],
+                            timing: [0, 1, 1.5, 2],
+                            measures: 1
+                        },
+                        {
+                            name: "Dotted Quarter",
+                            description: "Dotted quarter note followed by eighth - syncopated feel",
+                            notes: [
+                                { duration: 'qd', keys: ['b/4'] },
+                                { duration: '8', keys: ['b/4'] },
+                                { duration: 'q', keys: ['b/4'] }
+                            ],
+                            timing: [0, 1.5, 2],
+                            measures: 1
+                        },
+                        {
+                            name: "Eighth Rest Pattern",
+                            description: "Eighths with strategic rests for timing practice",
+                            notes: [
+                                { duration: '8', keys: ['b/4'] },
+                                { duration: '8r', keys: ['b/4'] },
+                                { duration: '8', keys: ['b/4'] },
+                                { duration: '8', keys: ['b/4'] },
+                                { duration: '8r', keys: ['b/4'] },
+                                { duration: '8', keys: ['b/4'] },
+                                { duration: 'q', keys: ['b/4'] }
+                            ],
+                            timing: [0, 1, 1.5, 3],
+                            measures: 1
+                        },
+                        {
+                            name: "Syncopation Basic",
+                            description: "Off-beat emphasis - fundamental syncopation",
+                            notes: [
+                                { duration: '8', keys: ['b/4'] },
+                                { duration: 'q', keys: ['b/4'] },
+                                { duration: '8', keys: ['b/4'] },
+                                { duration: 'q', keys: ['b/4'] }
+                            ],
+                            timing: [0, 0.5, 1.5, 2],
+                            measures: 1
+                        }
+                    ],
+                    advanced: [
+                        {
+                            name: "Sixteenth Notes",
+                            description: "Sixteen notes per measure - very fast subdivision",
+                            notes: Array(16).fill(null).map(() => ({ duration: '16', keys: ['b/4'] })),
+                            timing: Array(16).fill(null).map((_, i) => i * 0.25),
+                            measures: 1
+                        },
+                        {
+                            name: "Complex Syncopation",
+                            description: "Advanced off-beat patterns with ties",
+                            notes: [
+                                { duration: '16', keys: ['b/4'] },
+                                { duration: '8', keys: ['b/4'] },
+                                { duration: '16', keys: ['b/4'] },
+                                { duration: '8', keys: ['b/4'] },
+                                { duration: '16', keys: ['b/4'] },
+                                { duration: '16', keys: ['b/4'] },
+                                { duration: 'q', keys: ['b/4'] }
+                            ],
+                            timing: [0, 0.25, 0.75, 1, 1.5, 1.75, 2],
+                            measures: 1
+                        },
+                        {
+                            name: "Triplet Quarters",
+                            description: "Three quarter notes in the space of two - triplet feel",
+                            notes: [
+                                { duration: 'q', keys: ['b/4'] },
+                                { duration: 'q', keys: ['b/4'] },
+                                { duration: 'q', keys: ['b/4'] },
+                                { duration: 'q', keys: ['b/4'] }
+                            ],
+                            timing: [0, 4/3, 8/3, 3], // Triplet timing is complex
+                            measures: 1
+                        },
+                        {
+                            name: "Mixed Subdivisions",
+                            description: "Combination of different note values - ultimate challenge",
+                            notes: [
+                                { duration: '16', keys: ['b/4'] },
+                                { duration: '16', keys: ['b/4'] },
+                                { duration: '8', keys: ['b/4'] },
+                                { duration: 'qd', keys: ['b/4'] },
+                                { duration: '16', keys: ['b/4'] },
+                                { duration: '16', keys: ['b/4'] },
+                                { duration: '8', keys: ['b/4'] }
+                            ],
+                            timing: [0, 0.25, 0.5, 1, 2.5, 2.75, 3],
+                            measures: 1
+                        },
+                        {
+                            name: "Polyrhythm 3:2",
+                            description: "Three notes against two - advanced polyrhythmic pattern",
+                            notes: [
+                                { duration: 'q', keys: ['b/4'] },
+                                { duration: 'q', keys: ['b/4'] },
+                                { duration: 'q', keys: ['b/4'] },
+                                { duration: 'h', keys: ['b/4'] }
+                            ],
+                            timing: [0, 4/3, 8/3, 2],
+                            measures: 1
+                        }
+                    ]
+                };
+
+                console.log('Rhythm patterns loaded:', Object.keys(this.rhythmPatterns));
+            }
+
+            /**
+             * Generate a new random rhythm pattern based on current difficulty
+             */
+            generateNewPattern() {
+                const patterns = this.rhythmPatterns[this.difficulty];
+                if (!patterns || patterns.length === 0) {
+                    this.showFeedback('No patterns available for this difficulty', 'incorrect');
+                    return;
+                }
+
+                // Select random pattern (or sequential for progression)
+                this.currentPatternIndex = Math.floor(Math.random() * patterns.length);
+                this.currentPattern = patterns[this.currentPatternIndex];
+
+                // Update UI
+                document.getElementById('pattern-title').textContent = this.currentPattern.name;
+                document.getElementById('pattern-description').textContent = this.currentPattern.description;
+                document.getElementById('pattern-display').textContent = `${this.currentPatternIndex + 1}/${patterns.length}`;
+
+                // Render the pattern with VexFlow
+                this.renderPattern();
+                this.showFeedback(`New pattern: ${this.currentPattern.name}`, 'neutral');
+
+                console.log('Generated pattern:', this.currentPattern.name);
+            }
+
+            /**
+             * Render the current rhythm pattern using VexFlow
+             * This is the core VexFlow implementation for music notation
+             */
+            renderPattern() {
+                if (!this.currentPattern) {
+                    console.warn('No pattern to render');
+                    return;
+                }
+
+                try {
+                    // Clear the canvas
+                    const outputDiv = document.getElementById('vexflow-output');
+                    outputDiv.innerHTML = '';
+
+                    // Reinitialize VexFlow for new pattern
+                    this.setupVexFlow();
+
+                    // Create the staff - VexFlow's primary container for musical notation
+                    this.stave = new VF.Stave(20, 20, 750);
+                    this.stave.addClef('percussion'); // Use percussion clef for rhythm
+                    this.stave.addTimeSignature('4/4');
+                    this.stave.setContext(this.context).draw();
+
+                    // Create VexFlow voice to hold the notes
+                    const voice = new VF.Voice({ num_beats: 4, beat_value: 4 });
+                    
+                    // Convert our pattern notes to VexFlow StaveNote objects
+                    const vexNotes = this.currentPattern.notes.map(noteData => {
+                        const note = new VF.StaveNote({
+                            clef: 'percussion',
+                            keys: noteData.keys,
+                            duration: noteData.duration
+                        });
+                        
+                        // Add dot for dotted notes
+                        if (noteData.duration.includes('d')) {
+                            note.addDotToAll();
+                        }
+                        
+                        return note;
+                    });
+
+                    // Add notes to voice and format
+                    voice.addTickables(vexNotes);
+
+                    // Format and render the voice
+                    const formatter = new VF.Formatter().joinVoices([voice]).format([voice], 650);
+                    voice.draw(this.context, this.stave);
+
+                    console.log('Pattern rendered successfully with', vexNotes.length, 'notes');
+
+                } catch (error) {
+                    console.error('VexFlow rendering error:', error);
+                    this.showFeedback('Error rendering pattern notation', 'incorrect');
+                }
+            }
+
+            /**
+             * Play the current pattern with metronome and audio feedback
+             */
+            async playPattern() {
+                if (!this.currentPattern) {
+                    this.showFeedback('No pattern selected. Generate a pattern first!', 'incorrect');
+                    return;
+                }
+
+                if (this.isPlaying) {
+                    this.stopAll();
+                    return;
+                }
+
+                this.isPlaying = true;
+                document.getElementById('play-pattern-btn').textContent = 'Stop Playing';
+                this.showFeedback('Playing pattern...', 'neutral');
+
+                try {
+                    // Resume audio context if needed
+                    if (this.audioContext && this.audioContext.state === 'suspended') {
+                        await this.audioContext.resume();
+                    }
+
+                    // Calculate timing based on tempo
+                    const beatDuration = 60000 / this.tempo; // milliseconds per beat
+                    let currentBeat = 0;
+                    const totalDuration = 4 * beatDuration; // 4/4 measure
+
+                    // Start metronome visual
+                    this.startMetronome();
+
+                    // Play each note in the pattern
+                    this.currentPattern.timing.forEach((beatTime, index) => {
+                        setTimeout(() => {
+                            if (this.isPlaying) {
+                                this.playClick(true); // Accent for pattern notes
+                                this.flashMetronome();
+                            }
+                        }, beatTime * beatDuration);
+                    });
+
+                    // Stop after pattern completes
+                    setTimeout(() => {
+                        if (this.isPlaying) {
+                            this.stopAll();
+                        }
+                    }, totalDuration);
+
+                } catch (error) {
+                    console.error('Error playing pattern:', error);
+                    this.showFeedback('Error playing audio', 'incorrect');
+                    this.stopAll();
+                }
+            }
+
+            /**
+             * Start practice mode where user can tap along with the pattern
+             */
+            startPractice() {
+                if (!this.currentPattern) {
+                    this.showFeedback('Generate a pattern first!', 'incorrect');
+                    return;
+                }
+
+                if (this.isPracticing) {
+                    this.stopAll();
+                    return;
+                }
+
+                this.isPracticing = true;
+                this.userTaps = [];
+                this.practiceStartTime = performance.now();
+                this.currentBeat = 0;
+                this.totalBeats = 4; // 4/4 time signature
+
+                document.getElementById('start-practice-btn').textContent = 'Stop Practice';
+                this.showFeedback('Practice mode started. Tap the rhythm!', 'neutral');
+
+                // Start metronome for practice
+                this.startMetronome();
+
+                // Auto-stop after reasonable practice time
+                this.patternTimeout = setTimeout(() => {
+                    if (this.isPracticing) {
+                        this.evaluatePerformance();
+                    }
+                }, (60000 / this.tempo) * 8); // 8 beats of practice time
+            }
+
+            /**
+             * Start visual and audio metronome
+             */
+            startMetronome() {
+                if (this.metronomeInterval) {
+                    clearInterval(this.metronomeInterval);
+                }
+
+                const beatDuration = 60000 / this.tempo;
+                
+                this.metronomeInterval = setInterval(() => {
+                    this.flashMetronome();
+                    this.playClick(false);
+                    this.currentBeat = (this.currentBeat + 1) % this.totalBeats;
+                    
+                    // Update progress bar
+                    const progress = (this.currentBeat / this.totalBeats) * 100;
+                    document.getElementById('progress-fill').style.width = `${progress}%`;
+                }, beatDuration);
+            }
+
+            /**
+             * Visual metronome flash effect
+             */
+            flashMetronome() {
+                const metronome = document.getElementById('metronome-visual');
+                metronome.classList.add('active');
+                setTimeout(() => {
+                    metronome.classList.remove('active');
+                }, 100);
+            }
+
+            /**
+             * Generate metronome click sound using Web Audio API
+             */
+            playClick(accent = false) {
+                if (!this.audioContext) return;
+
+                try {
+                    const oscillator = this.audioContext.createOscillator();
+                    const gainNode = this.audioContext.createGain();
+
+                    oscillator.connect(gainNode);
+                    gainNode.connect(this.audioContext.destination);
+
+                    // Different frequencies for accented vs regular beats
+                    oscillator.frequency.setValueAtTime(
+                        accent ? 1000 : 800, 
+                        this.audioContext.currentTime
+                    );
+                    
+                    gainNode.gain.setValueAtTime(0.1, this.audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(
+                        0.001, 
+                        this.audioContext.currentTime + 0.1
+                    );
+
+                    oscillator.start();
+                    oscillator.stop(this.audioContext.currentTime + 0.1);
+
+                } catch (error) {
+                    console.warn('Audio playback failed:', error);
+                }
+            }
+
+            /**
+             * Handle user tap input (mouse, touch, or keyboard)
+             */
+            handleTap(event) {
+                if (!this.isPracticing) {
+                    this.showFeedback('Start practice mode to tap!', 'neutral');
+                    return;
+                }
+
+                // Record tap timing
+                const tapTime = performance.now() - this.practiceStartTime;
+                const beatTime = tapTime / (60000 / this.tempo); // Convert to beat units
+
+                this.userTaps.push(beatTime);
+
+                // Visual feedback for tap
+                this.addTapEffect();
+                
+                // Immediate feedback sound
+                this.playClick(true);
+
+                console.log('User tap at beat:', beatTime.toFixed(2));
+            }
+
+            /**
+             * Add visual effect to tap area when user taps
+             */
+            addTapEffect() {
+                const tapArea = document.getElementById('tap-area');
+                tapArea.classList.add('tap-effect');
+                setTimeout(() => {
+                    tapArea.classList.remove('tap-effect');
+                }, 300);
+            }
+
+            /**
+             * Evaluate user's performance and provide detailed feedback
+             */
+            evaluatePerformance() {
+                if (!this.currentPattern || this.userTaps.length === 0) {
+                    this.showFeedback('No taps recorded. Try again!', 'incorrect');
+                    this.stopAll();
+                    return;
+                }
+
+                // Analyze timing accuracy
+                const expectedTaps = this.currentPattern.timing;
+                const tolerance = 0.2; // Quarter beat tolerance
+                let correctTaps = 0;
+                let totalScore = 0;
+
+                // Find closest match for each expected tap
+                expectedTaps.forEach(expectedBeat => {
+                    const closestTap = this.userTaps.reduce((closest, userBeat) => {
+                        const currentDistance = Math.abs(userBeat - expectedBeat);
+                        const closestDistance = Math.abs(closest - expectedBeat);
+                        return currentDistance < closestDistance ? userBeat : closest;
+                    }, this.userTaps[0]);
+
+                    const accuracy = Math.abs(closestTap - expectedBeat);
+                    if (accuracy <= tolerance) {
+                        correctTaps++;
+                        // Score based on precision
+                        const precision = Math.max(0, (tolerance - accuracy) / tolerance);
+                        totalScore += Math.round(precision * 100);
+                    }
+                });
+
+                // Calculate overall accuracy
+                const accuracy = Math.round((correctTaps / expectedTaps.length) * 100);
+                const averageScore = Math.round(totalScore / expectedTaps.length);
+
+                // Update statistics
+                this.totalAttempts++;
+                if (accuracy >= 70) { // 70% threshold for "correct"
+                    this.correctAttempts++;
+                    this.score += averageScore;
+                    this.showFeedback(
+                        `Great job! ${accuracy}% accuracy. +${averageScore} points!`, 
+                        'correct'
+                    );
+                    
+                    // Check for level progression
+                    this.checkLevelProgression();
+                } else {
+                    this.showFeedback(
+                        `Keep practicing! ${accuracy}% accuracy. Need 70% to pass.`, 
+                        'incorrect'
+                    );
+                }
+
+                // Update display
+                this.updateDisplay();
+                this.stopAll();
+
+                console.log('Performance evaluated:', {
+                    accuracy: accuracy + '%',
+                    correctTaps,
+                    totalTaps: expectedTaps.length,
+                    userTaps: this.userTaps.length,
+                    score: averageScore
+                });
+            }
+
+            /**
+             * Check if user should advance to next level
+             */
+            checkLevelProgression() {
+                const overallAccuracy = Math.round((this.correctAttempts / this.totalAttempts) * 100);
+                
+                // Level up criteria: 80% accuracy over multiple attempts
+                if (overallAccuracy >= 80 && this.totalAttempts >= 3) {
+                    this.currentLevel++;
+                    this.showFeedback(
+                        `🎉 Level Up! You've reached level ${this.currentLevel}!`, 
+                        'correct'
+                    );
+                    
+                    // Reset stats for new level
+                    this.totalAttempts = 0;
+                    this.correctAttempts = 0;
+                }
+            }
+
+            /**
+             * Update all display elements with current game state
+             */
+            updateDisplay() {
+                document.getElementById('level-display').textContent = this.currentLevel;
+                document.getElementById('score-display').textContent = this.score;
+                
+                const overallAccuracy = this.totalAttempts > 0 
+                    ? Math.round((this.correctAttempts / this.totalAttempts) * 100)
+                    : 0;
+                document.getElementById('accuracy-display').textContent = overallAccuracy + '%';
+            }
+
+            /**
+             * Show feedback message to user with appropriate styling
+             */
+            showFeedback(message, type = 'neutral') {
+                const feedback = document.getElementById('feedback');
+                feedback.textContent = message;
+                feedback.className = `feedback ${type}`;
+                
+                console.log('Feedback:', message, `(${type})`);
+            }
+
+            /**
+             * Stop all audio and reset playing states
+             */
+            stopAll() {
+                this.isPlaying = false;
+                this.isPracticing = false;
+                
+                // Clear intervals and timeouts
+                if (this.metronomeInterval) {
+                    clearInterval(this.metronomeInterval);
+                    this.metronomeInterval = null;
+                }
+                
+                if (this.patternTimeout) {
+                    clearTimeout(this.patternTimeout);
+                    this.patternTimeout = null;
+                }
+
+                // Reset button texts
+                document.getElementById('play-pattern-btn').textContent = 'Play Pattern';
+                document.getElementById('start-practice-btn').textContent = 'Start Practice';
+                
+                // Reset progress bar
+                document.getElementById('progress-fill').style.width = '0%';
+                
+                // Reset metronome visual
+                document.getElementById('metronome-visual').classList.remove('active');
+                
+                this.showFeedback('Stopped. Ready for next pattern!', 'neutral');
+            }
+
+            /**
+             * Reset game to initial state
+             */
+            resetGame() {
+                this.stopAll();
+                this.currentLevel = 1;
+                this.score = 0;
+                this.totalAttempts = 0;
+                this.correctAttempts = 0;
+                this.currentPattern = null;
+                this.currentPatternIndex = 0;
+                
+                // Clear notation
+                document.getElementById('vexflow-output').innerHTML = '';
+                document.getElementById('pattern-title').textContent = 'Select a difficulty to begin';
+                document.getElementById('pattern-description').textContent = 'Choose your level and generate a pattern';
+                document.getElementById('pattern-display').textContent = '0/0';
+                
+                this.updateDisplay();
+                this.showFeedback('Game reset. Ready to start!', 'neutral');
+                
+                console.log('Game reset for difficulty:', this.difficulty);
+            }
+        }
+
+        // Initialize the game when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('Initializing Rhythm Learning Game...');
+            window.rhythmGame = new RhythmLearningGame();
+        });
+
+        // Handle window resize for responsive VexFlow rendering
+        window.addEventListener('resize', () => {
+            if (window.rhythmGame && window.rhythmGame.currentPattern) {
+                setTimeout(() => {
+                    window.rhythmGame.setupVexFlow();
+                    window.rhythmGame.renderPattern();
+                }, 100);
+            }
+        });
+    </script>
+</body>
+</html>
