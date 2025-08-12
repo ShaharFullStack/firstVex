@@ -802,25 +802,35 @@
         // Load note data
         async function loadNotes() {
             try {
-                const response = await fetch('notes_json/index.json');
+                const response = await fetch('js/notes_json/index.json');
                 const indexData = await response.json();
                 
-                // Load individual note files
-                const notePromises = Object.entries(indexData.notes).map(async ([noteName, noteInfo]) => {
-                    try {
-                        // Properly encode the filename to handle # characters
-                        const encodedFile = noteInfo.file.replace('#', '%23');
-                        const noteResponse = await fetch(`notes_json/${encodedFile}`);
-                        const noteData = await noteResponse.json();
-                        return noteData;
-                    } catch (error) {
-                        console.warn(`Failed to load ${noteInfo.file}:`, error);
-                        return null;
-                    }
-                });
-
-                const loadedNotes = await Promise.all(notePromises);
-                allNotes = loadedNotes.filter(note => note !== null);
+                // Load individual note files - traverse the nested octave structure
+                const notePromises = [];
+                if (indexData.notes && indexData.notes.octaves) {
+                    Object.values(indexData.notes.octaves).forEach(octave => {
+                        Object.entries(octave).forEach(([noteName, noteInfo]) => {
+                            if (noteInfo && noteInfo.file) {
+                                notePromises.push(async () => {
+                                    try {
+                                        // Properly encode the filename to handle # characters
+                                        const encodedFile = noteInfo.file.replace('#', '%23').replace('b', '%62');
+                                        const noteResponse = await fetch(`js/notes_json/${encodedFile}`);
+                                        const noteData = await noteResponse.json();
+                                        return noteData;
+                                    } catch (error) {
+                                        console.warn(`Failed to load ${noteInfo.file}:`, error);
+                                        return null;
+                                    }
+                                });
+                            }
+                        });
+                    });
+                }
+                
+                // Execute all promises
+                const notePromiseResults = await Promise.all(notePromises.map(promiseFunc => promiseFunc()));
+                allNotes = notePromiseResults.filter(note => note !== null);
                 filteredNotes = [...allNotes];
                 
                 // Update total notes count
